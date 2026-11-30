@@ -1,7 +1,9 @@
-import TaskList from './components/TaskList.jsx';
+// import TaskList from './components/TaskList.jsx';
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
+const baseURL = "http.//localhost:5000";
 const TASKS = [
   {
     id: 1,
@@ -26,8 +28,42 @@ const TASKS = [
 ];
 
 const App = () => {
-  const [tasks, setTasks] = useState(TASKS);
+  const [tasks, setTasks] = useState([]);
+
+  useEffect(() => {
+    axios.get(`${baseURL}/tasks`)
+      .then((response) => {
+        setTasks(response.data)})
+      .catch(error => {
+        console.error("error", error)
+        throw new Error('error fetching tasks');
+      });
+  },[]);
+
+
+  
   // Toggle a task
+
+  
+
+  
+    
+    }
+
+      // anything we throw will skip over any )
+    .catch(err => {
+      console.log(err);intervening then clauses to become
+      // the input to the next catch clause
+      throw new Error(`error updating task ${id}`);
+    });
+};
+
+  const endpoint = markComplete ? 'mark_complete' : 'mark_incomplete';
+  return axios.patch(`${baseURL}/tasks/${id}/${endpoint}`)
+    .then(response => {
+      return taskApiToJson(response.data.task);
+
+
   const handleToggleComplete = (id) => {
     setTasks((previousTasks) =>
       previousTasks.map((task) =>
