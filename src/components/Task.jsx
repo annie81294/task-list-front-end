@@ -1,10 +1,7 @@
 import PropTypes from 'prop-types';
-
 import './Task.css';
 
-// eslint-disable-next-line react/prop-types
 const Task = ({ task, isComplete, handleToggleComplete, handleDeleteTask }) => {
-  // const [complete, setComplete] = useState(isComplete);
   const buttonClass = isComplete ? 'tasks__item__toggle--completed' : '';
 
   return (
