@@ -4,7 +4,7 @@ import './App.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const baseURL = 'http://localhost:5000';
+const baseURL = 'http://127.0.0.1:5000';
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
