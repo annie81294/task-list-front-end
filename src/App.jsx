@@ -9,7 +9,7 @@ const baseURL = 'http://127.0.0.1:5000';
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
-
+  
   // GET: Fetch tasks when the app first loads
   useEffect(() => {
     axios.get(`${baseURL}/tasks`)
@@ -71,9 +71,32 @@ const App = () => {
       });
   };
 
+// POST: Add a new task to the database
+  
+  const addTaskAsync = (taskData) => {
+    return axios.post(`${baseURL}/tasks`, {
+      title: taskData.title,
+      is_complete: taskData.isComplete,
+    }) 
+
+      .then((response) => {
+        console.log('POST response:', response.data);
+        console.log('POST task id:', response.data.id);
+        console.log('POST task object:', response.data.task);
+        const task = response.data.task;
+
+        return {
+          id: task.id,
+          title: task.title,
+          isComplete: task.is_complete,
+        };
+      });
+  };
+
   const addTask = taskData => {
     return addTaskAsync(taskData)
       .then(task => {
+        console.log('Task returned from backend:', task);
         setTasks(oldTasks => [...oldTasks, task]);
       })
       .catch(err => {
